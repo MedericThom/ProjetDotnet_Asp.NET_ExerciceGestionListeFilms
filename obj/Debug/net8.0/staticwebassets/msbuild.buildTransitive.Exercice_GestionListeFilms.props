@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\Exercice_GestionListeFilms.props" />
+</Project>

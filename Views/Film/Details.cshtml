@@ -1,0 +1,21 @@
+﻿@*
+    Afficher les informations d'un film
+*@
+
+@model Film
+
+@{
+    ViewData["Title"] = $"Detail : {Model.Titre}";
+}
+
+
+<div class="card" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Titre</h5>
+        <p class="card-text">Genre : @Model.Genre</p>
+        <p class="card-text">Année : @Model.Annee</p>
+        <p class="card-text">Autres films du même genre : @ViewBag.NombreFilmsMemeGenre</p>
+        <a asp-action="Index" 
+           class="btn btn-primary">Retour à la liste</a>
+    </div>
+</div>

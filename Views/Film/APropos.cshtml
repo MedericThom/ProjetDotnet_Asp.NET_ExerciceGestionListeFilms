@@ -1,0 +1,51 @@
+﻿@*
+    Affiche un récapitulatif des statistiques du catalogue de films
+*@
+@model List<Film>
+@{
+    ViewData["Title"] = "À propos";
+}
+
+@* Titre de la page *@
+<h2 class="text-center text-primary">À Propos</h2>
+
+@* Message persistant via TempData *@
+<div class="alert alert-info">
+    @TempData["MessageAPropos"]
+    @{
+        TempData.Keep("MessageAPropos");
+    }
+</div>
+
+@* Tableau des statistiques *@
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Statistique</th>
+            <th>Valeur</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Nombre de film(s)</td>
+            <td>@Model.Count</td>
+        </tr>
+        <tr>
+            <td>Genres différents</td>
+            <td>@Model.GroupBy(f => f.Genre).Count()</td>
+        </tr>
+        <tr>
+            <td>Film le plus récent</td>
+            <td>@Model.MaxBy(f => f.Annee)?.Titre</td>
+        </tr>
+        <tr>
+            <td>Film le plus ancien</td>
+            <td>@Model.MinBy(f => f.Annee)?.Titre</td>
+        </tr>
+    </tbody>
+</table>
+
+@* Bouton retour vers la liste complète *@
+<a asp-action="Index" class="btn btn-primary">Retour à la liste</a>
+
+

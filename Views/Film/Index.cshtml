@@ -1,0 +1,41 @@
+﻿@*
+    //Afficher la liste des films avec une boucle
+*@
+
+@model List<Film> //JE déclare que la vue attend une liste => Recoit la liste de films du controller
+
+@{
+    ViewData["Title"] = "Liste de films"; //Définit le titre qui apparaît dans l'onglet du navigateur.
+}
+
+
+<h2>@ViewData["NombreFilms"] film(s) trouvé(s) </h2>
+
+@if (Model.Any())  //Any() vérifie SI LISTE contient au moins 1 élément ! 
+{
+    <table class="table table-striped table-hover">
+        @* Tableau *@
+        <thead class="table-dark">
+            <tr>                  @* Lignes (row) *@
+                <th>Titre</th>    @* Entetes [en gras par défaut] (head) *@
+                <th>Genre</th>   
+                <th>Année</th>
+            </tr>
+        </thead>
+        <tbody>                     @* Données *@
+            @foreach (Film film in Model)
+            {
+                <tr>  
+                    <td>@film.Titre</td>       @* Données *@
+                    <td>@film.Genre</td>
+                    <td>@film.Annee</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+else 
+{
+    <p >Aucun film trouvé</p>          @* Texte texte saut de ligne avant et aprés *@
+}
